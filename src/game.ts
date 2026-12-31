@@ -1,6 +1,7 @@
 import { resizeCanvasForDisplay } from "./core/coordinates.js";
 import {
   PUZZLE_LEVELS,
+  STAGE_DIFFICULTIES,
   type PuzzleLevel,
   PuzzleSimulation,
 } from "./core/puzzle.js";
@@ -106,11 +107,19 @@ const nextButton = requiredElement<HTMLButtonElement>("#next-button");
 const speedButton = requiredElement<HTMLButtonElement>("#speed-button");
 const soundButton = requiredElement<HTMLButtonElement>("#sound-button");
 
-for (const level of PUZZLE_LEVELS) {
-  const option = document.createElement("option");
-  option.value = level.id;
-  option.textContent = level.title;
-  stageSelect.append(option);
+for (const difficulty of STAGE_DIFFICULTIES) {
+  const group = document.createElement("optgroup");
+  group.label = difficulty;
+  const levels = PUZZLE_LEVELS.filter((level) =>
+    level.difficulty === difficulty
+  );
+  levels.forEach((level, index) => {
+    const option = document.createElement("option");
+    option.value = level.id;
+    option.textContent = `${String(index + 1).padStart(2, "0")} - ${level.title}`;
+    group.append(option);
+  });
+  stageSelect.append(group);
 }
 for (const kind of BALL_TYPES) {
   const option = document.createElement("option");

@@ -1,17 +1,28 @@
 import { describe, expect, it } from "vitest";
-import { PUZZLE_LEVELS, PuzzleSimulation } from "./puzzle.js";
+import {
+  PUZZLE_LEVELS,
+  PuzzleSimulation,
+  STAGE_DIFFICULTIES,
+} from "./puzzle.js";
 
-describe("initial puzzle solutions", () => {
-  it("clears every one of the five levels through the real fixed-step simulation", () => {
-    expect(PUZZLE_LEVELS).toHaveLength(5);
+describe("puzzle level catalog", () => {
+  it("contains ten levels per difficulty and clears every reference solution", () => {
+    expect(PUZZLE_LEVELS).toHaveLength(30);
+    expect(new Set(PUZZLE_LEVELS.map((level) => level.id)).size).toBe(30);
+    for (const difficulty of STAGE_DIFFICULTIES) {
+      expect(
+        PUZZLE_LEVELS.filter((level) => level.difficulty === difficulty),
+      ).toHaveLength(10);
+    }
 
+    const uncleared: string[] = [];
     for (const level of PUZZLE_LEVELS) {
       const simulation = new PuzzleSimulation(level, level.solution);
-      expect(
-        simulation.runUntilCleared(12),
-        `${level.id} should clear with its reference solution`,
-      ).toBe(true);
+      if (!simulation.runUntilCleared(12)) {
+        uncleared.push(level.id);
+      }
     }
+    expect(uncleared, "every reference solution should clear").toEqual([]);
   });
 
   it("enforces each stage's part inventory", () => {
