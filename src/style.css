@@ -1,0 +1,321 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #ecf2f8;
+  background: #121820;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  padding: 1.5rem;
+}
+
+main {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+p {
+  color: #afbdca;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #536576;
+  border-radius: 0.5rem;
+  background: #182531;
+  touch-action: manipulation;
+}
+
+.controls {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #354656;
+  border-radius: 0.5rem;
+  background: #19232d;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #d3deea;
+}
+
+select,
+button {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #52687b;
+  border-radius: 0.35rem;
+  color: #ecf2f8;
+  background: #243444;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.part-palette,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actions button[aria-pressed="true"] {
+  border-color: #9bd8c0;
+  background: #29483f;
+}
+
+.part-button {
+  display: inline-flex;
+  min-width: 7.5rem;
+  min-height: 3.75rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.65rem;
+  border-color: #435b6d;
+  border-radius: 0.75rem;
+  background: linear-gradient(145deg, #2b3c4b, #202e3a);
+  text-align: left;
+  box-shadow: 0 2px 0 #111a22;
+  transition: transform 120ms ease, border-color 120ms ease,
+    background 120ms ease;
+}
+
+.part-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #9dc8dc;
+  background: linear-gradient(145deg, #354c5d, #263846);
+}
+
+.part-button[aria-pressed="true"] {
+  border-color: #ffca62;
+  background: linear-gradient(145deg, #53452c, #342f28);
+  outline-offset: 1px;
+}
+
+.part-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 2.5rem;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #ffffff24;
+  border-radius: 50%;
+  background: #192630;
+}
+
+.part-icon svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  overflow: visible;
+}
+
+.part-label {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.part-name {
+  color: #eef5f8;
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.part-stock {
+  color: #aabac7;
+  font-size: 0.72rem;
+}
+
+.part-icon .icon-frame {
+  fill: none;
+  stroke: #718697;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.part-icon .icon-spring {
+  fill: none;
+  stroke: #ff9a68;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.part-icon .icon-dot,
+.part-icon .icon-wheel,
+.part-icon .icon-hub {
+  fill: #f6d17a;
+}
+
+.part-icon .icon-ball {
+  fill: #f6bf55;
+  stroke: #fff1bd;
+  stroke-width: 1.5;
+}
+
+.part-icon .icon-motion {
+  fill: none;
+  stroke: #b6e6f4;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.part-icon .icon-trampoline {
+  fill: none;
+  stroke: #69d6bc;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.part-icon .icon-belt {
+  fill: #d7a24c;
+  stroke: #ffe2a1;
+  stroke-width: 1.5;
+}
+
+.part-icon .icon-housing,
+.part-icon .icon-gear-center {
+  fill: #41647a;
+  stroke: #a5e5f2;
+  stroke-width: 2;
+}
+
+.part-icon .icon-blade {
+  fill: #92dff0;
+  stroke: #e2fbff;
+  stroke-linejoin: round;
+  stroke-width: 1;
+}
+
+.part-icon .icon-magnet {
+  fill: none;
+  stroke: #ec7780;
+  stroke-linecap: round;
+  stroke-width: 9;
+}
+
+.part-icon .icon-pole {
+  fill: #78a9ee;
+  stroke: #e5efff;
+  stroke-width: 1.2;
+}
+
+.part-icon .icon-spark {
+  fill: #fff5d6;
+}
+
+.part-icon .icon-string,
+.part-icon .icon-rope {
+  fill: none;
+  stroke: #f3d9a0;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.part-icon .icon-balloon {
+  fill: #e78ecb;
+  stroke: #ffd7f1;
+  stroke-width: 1.5;
+}
+
+.part-icon .icon-shine {
+  fill: #fff4fb;
+  opacity: 0.9;
+}
+
+.part-icon .icon-knot {
+  fill: #f5b5e3;
+}
+
+.part-icon .icon-chain {
+  fill: none;
+  stroke: #bbcbd6;
+  stroke-width: 4;
+}
+
+.part-icon .icon-chain-shine {
+  fill: none;
+  stroke: #f5fbff;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.part-icon .icon-flame {
+  fill: #ff9562;
+  stroke: #ffd37b;
+  stroke-width: 1;
+}
+
+.part-icon .icon-flame-core {
+  fill: #fff1a8;
+}
+
+.part-icon .icon-wax {
+  fill: #f1d783;
+  stroke: #fff0b7;
+  stroke-width: 1.5;
+}
+
+.part-icon .icon-wax-shine,
+.part-icon .icon-wick {
+  fill: none;
+  stroke: #fff8da;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.part-icon .icon-gear {
+  fill: #e3b960;
+  stroke: #fff0b0;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.part-icon .icon-gear-hole {
+  fill: #263746;
+}
+
+.hint {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0.75rem;
+  }
+
+  .controls {
+    padding: 0.75rem;
+  }
+
+  .part-button {
+    min-width: calc(50% - 0.25rem);
+    flex: 1 1 calc(50% - 0.25rem);
+  }
+}
