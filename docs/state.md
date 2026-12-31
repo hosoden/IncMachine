@@ -3,9 +3,11 @@
 ## 現在地
 
 - Phase 1〜3 実装・検証済み。Phase 4 はビジュアル改良、速度切替、効果音、Pages
-  workflow まで実装・ローカル検証済み。
-- Phase 4 の残作業は main への push 後の GitHub Actions/Pages
-  実配信確認。型チェック、production build、自動テストは成功。
+  workflow まで実装済み。main push 済みでGitHub Actionsのbuild/artifact
+  deployは成功。
+- Phase 4 の残作業はリポジトリの Pages source を GitHub Actions
+  に切替えた後の実配信確認。現状の live URL はsource
+  branchのHTMLを配信し、アプリのJSが404になる。
 
 ## 決定事項
 
@@ -38,10 +40,9 @@
 
 ## 次回の最大リスク
 
-- GitHub Pages の Actions
-  実行/公開先設定は未検証。`git ls-remote --heads origin`
-  でブランチ参照がないことを確認したため、main への初回 push と Pages 設定後に
-  workflow 実行および site response を検証する。
+- GitHub Pages の Actions source 設定が未完了。workflow の GITHUB_TOKEN
+  には管理者権限がなく、Pages source の変更APIは403となった。Settings > Pages で
+  Source を GitHub Actions に切替える必要がある。
 
 ## Phase 1〜3 実測
 

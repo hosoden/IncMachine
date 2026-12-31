@@ -36,25 +36,6 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Use GitHub Actions as the Pages source
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const { owner, repo } = context.repo;
-            const { data: pages } = await github.rest.repos.getPages({ owner, repo });
-            core.info(`Current Pages build type: ${pages.build_type}`);
-            if (pages.build_type !== "workflow") {
-              await github.request("PUT /repos/{owner}/{repo}/pages", {
-                owner,
-                repo,
-                build_type: "workflow",
-              });
-              const { data: updatedPages } = await github.rest.repos.getPages({ owner, repo });
-              if (updatedPages.build_type !== "workflow") {
-                throw new Error(`Could not select workflow as Pages source: ${updatedPages.build_type}`);
-              }
-              core.info(`Updated Pages build type: ${updatedPages.build_type}`);
-            }
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
