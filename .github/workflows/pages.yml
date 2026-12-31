@@ -26,6 +26,8 @@ jobs:
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
+      - name: Install dependencies
+        run: deno install --frozen-lockfile --node-modules-dir=auto
       - name: Run tests
         run: deno task --frozen-lockfile test
       - name: Build site
