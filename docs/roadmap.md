@@ -52,7 +52,7 @@
 
 ## 残フェーズ（Phase 4 操作性・公開準備後の計画）
 
-### Phase 4 — 仕上げと GitHub Pages 公開（進行中）
+### Phase 4 — 仕上げと GitHub Pages 公開（完了）
 
 - 完了: 部品パレットをオリジナル SVG
   アイコンにし、盤面の部品/ボール/ステージ要素をオリジナル Canvas
@@ -61,9 +61,6 @@
   による配置/開始/停止/クリア/失敗音と、初期 OFF の効果音切替を追加。
 - 完了: GitHub Actions の Pages workflow を追加し、Deno lockfile
   で型チェック/テスト/build して成果物を公開する構成にした。
-- 残り: GitHub リポジトリの Settings > Pages で Source を GitHub Actions
-  に設定後、workflow の実行および公開 URL を検証する。現状の source は legacy
-  で、公開 URL がTypeScriptソースHTMLを返すため、Pages UI の設定変更が必要。
 - PWA
   は公開とゲーム本体の受け入れ基準を満たした後に追加する。オフライン要件が不要ならスコープから外す。
 - Exit criteria: 相対パス build と CI が成功し、Pages
@@ -71,12 +68,10 @@
   で確認する。
 - 実測: 型チェック/build 成功、Vitest 7 ファイル/34 テスト成功。production
   preview で全パーツのアイコンと盤面イラストを確認。ブラウザで効果音トグルと 2x
-  を確認し、5ステージすべての模範解答が 2x
-  でもクリア表示になることを再確認。GitHub Actions
-  は依存不足を修正後、ビルドとPages artifact deployに成功。ただしlegacy source
-  が優先される状態を発見。
-- 残る Exit criteria: Pages source を GitHub Actions に変更後、公開 URL
-  でアプリと相対アセットを確認すること。
+  を確認し、5ステージすべての模範解答が 2x でもクリア表示になることを再確認。
+  GitHub Actions run 7 でテスト/build/deploy 成功。GitHub Pages source を GitHub
+  Actions に切り替え、公開 URL で相対アセットとゲーム UI
+  を確認し、5ステージ全てが 2x でもクリアすることを確認。
 
 ### Phase 5 — 編集・共有機能（任意優先度）
 

@@ -2,12 +2,10 @@
 
 ## 現在地
 
-- Phase 1〜3 実装・検証済み。Phase 4 はビジュアル改良、速度切替、効果音、Pages
-  workflow まで実装済み。main push 済みでGitHub Actionsのbuild/artifact
-  deployは成功。
-- Phase 4 の残作業はリポジトリの Pages source を GitHub Actions
-  に切替えた後の実配信確認。現状の live URL はsource
-  branchのHTMLを配信し、アプリのJSが404になる。
+- Phase 1〜4 実装・検証済み。ビジュアル改良、速度切替、効果音、Pages workflow
+  の実装から本番配信まで完了。
+- Phase 5
+  は任意。簡易エディタ/圧縮URL共有を追加する場合は盤面スキーマによる入力検証を維持する。
 
 ## 決定事項
 
@@ -38,11 +36,10 @@
 - ろうそくの熱反応対象はボールのみ。氷は小さくなって反発を失うが、水の流動には移行しない。ロープ/鎖はボールへの弾性テザーで、複数物体を結ぶリンク鎖ではない。
 - 歯車は固定回転/メッシュ比とベルト駆動まで。ボール衝突や可変ギア機構で回転を駆動する機能は未対応。
 
-## 次回の最大リスク
+## 次フェーズの最大リスク
 
-- GitHub Pages の Actions source 設定が未完了。workflow の GITHUB_TOKEN
-  には管理者権限がなく、Pages source の変更APIは403となった。Settings > Pages で
-  Source を GitHub Actions に切替える必要がある。
+- Phase 5 の共有URL入力が不正/巨大データを含む可能性。既存のバージョン付き Stage
+  schema を共有データの読み込みにも適用し、無効データを実行しない。
 
 ## Phase 1〜3 実測
 
@@ -59,6 +56,8 @@
 - Phase 4 UI 品質: Vitest 7 ファイル/34 テスト成功、TypeScript 型チェックと Vite
   build 成功。ブラウザで効果音 ON/OFF、2x、5ステージ全てのクリアを確認。UI
   変更に起因する未解決バグ 0 件。
+- GitHub Pages 実配信: Actions run 7 成功。公開ページから相対 JS/CSS assets
+  を取得し、効果音 ON、2x で初期 5 ステージ全ての模範解答クリアを確認。
 - バグ件数: Phase 1 で 1 件検出・修正済み（床反発ゼロ時の負のゼロ）。Phase 2〜3
   未解決 0 件。
 - 物理安定性: 1/120 秒刻み 7,200 ステップ（60 秒）後、球は床面 y=112
